@@ -1,6 +1,5 @@
-import "@/global.css";
-import RootNavigator from "@/navigation/RootNavigator";
+import VendorTabs from "@/navigation/VendorTabs";
 
 export default function App() {
-  return <RootNavigator />;
+  return <VendorTabs />;
 }

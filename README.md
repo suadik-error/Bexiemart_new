@@ -38,7 +38,7 @@ This is a **React Native (Expo) rebuild** of an existing Flutter frontend, now c
 | **Infrastructure & Auth Lead** | Dev A | Navigation, API layer, state management, theme, types, auth, checkout |
 | **Customer Browse Lead** | Dev B | Home, Shop, Product Details, Favorites, vendor orders & earnings |
 | **Cart & Payments Lead** | Dev C | Cart, checkout UI, Paystack WebView, shared UI components |
-| **Vendor Experience Lead** | Dev D | Dashboard, product CRUD, image upload, order management, settings |
+| **Vendor Experience Lead** | Dev D | Dashboard, product CRUD, image upload, order management, earnings, settings |
 
 📋 **[Full Sprint Plans →](./sprints/MASTER_PLAN.md)**
 
@@ -93,8 +93,11 @@ theme/
 
 ```
 src/
+├── app/                     # Expo Router entry and shared providers
+│   ├── _layout.tsx          # Query client + safe area providers
+│   └── index.tsx            # Vendor dashboard entry route
+│
 ├── navigation/              # React Navigation configuration
-│   ├── RootNavigator.tsx     # Auth gate (Auth vs Main)
 │   ├── AuthNavigator.tsx     # Launch → Login → Register → ForgotPassword
 │   ├── CustomerTabs.tsx      # Home | Shop | Food | Earn | Wallet
 │   └── VendorTabs.tsx        # Dashboard | Products | Orders | Earnings | Settings

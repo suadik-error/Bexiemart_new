@@ -58,18 +58,23 @@ export function Button({
     <Pressable
       accessibilityRole="button"
       disabled={isDisabled}
-      style={({ pressed }) => [
-        {
-          alignItems: "center",
-          justifyContent: "center",
-          borderRadius: 16,
-          opacity: isDisabled ? 0.6 : pressed ? 0.9 : 1,
-        },
-        fullWidth ? { width: "100%" } : null,
-        sizeStyles[size],
-        variantStyles[variant],
-        style,
-      ]}
+      style={(state) => {
+        const resolvedStyle =
+          typeof style === "function" ? style(state) : style;
+
+        return [
+          {
+            alignItems: "center",
+            justifyContent: "center",
+            borderRadius: 16,
+            opacity: isDisabled ? 0.6 : state.pressed ? 0.9 : 1,
+          },
+          fullWidth ? { width: "100%" } : null,
+          sizeStyles[size],
+          variantStyles[variant],
+          resolvedStyle,
+        ];
+      }}
       {...props}
     >
       {loading ? (

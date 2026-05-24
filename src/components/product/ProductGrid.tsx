@@ -1,36 +1,38 @@
-import { FlatList, Text, TouchableOpacity, View } from "react-native";
+import { FlatList, RefreshControl, View } from "react-native";
+
+import { EmptyState } from "@/components/ui/EmptyState";
+import { LoadingSpinner } from "@/components/ui/LoadingSpinner";
+import ProductCard from "@/components/product/ProductCard";
 import type { Product } from "@/types";
 
 type ProductGridProps = {
   products: Product[];
-  onPress?: (product: Product) => void;
+  onProductPress?: (product: Product) => void;
+  onEndReached?: () => void;
+  loading?: boolean;
+  emptyMessage?: string;
+  refreshing?: boolean;
+  onRefresh?: () => void;
+  showVendorMeta?: boolean;
 };
 
 export default function ProductGrid({
   products,
-  onPress,
+  onProductPress,
+  onEndReached,
+  loading = false,
+  emptyMessage = "No products yet.",
+  refreshing = false,
+  onRefresh,
+  showVendorMeta = false,
 }: ProductGridProps) {
   if (!products.length) {
     return (
-      <View
-        style={{
-          flex: 1,
-          alignItems: "center",
-          justifyContent: "center",
-          padding: 24,
-        }}
-      >
-        <Text
-          style={{
-            fontFamily: "Nunito_400Regular",
-            fontSize: 15,
-            color: "#5F6C7B",
-            textAlign: "center",
-          }}
-        >
-          No products yet. This grid is wired up and ready for real data.
-        </Text>
-      </View>
+      <EmptyState
+        icon="storefront-outline"
+        subtitle={emptyMessage}
+        title="No products yet"
+      />
     );
   }
 
@@ -39,41 +41,24 @@ export default function ProductGrid({
       data={products}
       keyExtractor={(item) => item.id}
       numColumns={2}
+      onEndReached={onEndReached}
+      onEndReachedThreshold={0.4}
       columnWrapperStyle={{ gap: 12 }}
       contentContainerStyle={{ padding: 16, gap: 12 }}
+      refreshControl={
+        onRefresh ? (
+          <RefreshControl onRefresh={onRefresh} refreshing={refreshing} />
+        ) : undefined
+      }
+      ListFooterComponent={loading ? <LoadingSpinner label="Loading more..." size="small" /> : null}
       renderItem={({ item }) => (
-        <TouchableOpacity
-          onPress={() => onPress?.(item)}
-          style={{
-            flex: 1,
-            minHeight: 140,
-            borderRadius: 16,
-            padding: 16,
-            backgroundColor: "#FFFFFF",
-            borderWidth: 1,
-            borderColor: "#E4E7EC",
-          }}
-        >
-          <Text
-            style={{
-              fontFamily: "Nunito_700Bold",
-              fontSize: 16,
-              color: "#111322",
-              marginBottom: 6,
-            }}
-          >
-            {item.name}
-          </Text>
-          <Text
-            style={{
-              fontFamily: "Nunito_400Regular",
-              fontSize: 14,
-              color: "#5F6C7B",
-            }}
-          >
-            GHS {item.price.toFixed(2)}
-          </Text>
-        </TouchableOpacity>
+        <View style={{ flex: 1 }}>
+          <ProductCard
+            onPress={onProductPress}
+            product={item}
+            showVendorMeta={showVendorMeta}
+          />
+        </View>
       )}
     />
   );
